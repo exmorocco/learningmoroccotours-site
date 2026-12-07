@@ -26,7 +26,10 @@ h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.9rem,6vw,2.8re
 .hero p{opacity:.92;max-width:560px}
 main{padding:28px 0 140px}
 h2{font-family:"Playfair Display",Georgia,serif;color:var(--navy);font-size:1.4rem;margin:26px 0 12px}
-.act{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid transparent;border-radius:var(--r);padding:14px 16px;margin-bottom:10px;cursor:pointer;box-shadow:0 4px 14px rgba(11,31,71,.06);transition:.15s}
+.grid{display:grid;gap:12px}@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.act{display:block;background:#fff;border:2px solid transparent;border-radius:var(--r);overflow:hidden;cursor:pointer;box-shadow:0 4px 14px rgba(11,31,71,.06);transition:.15s}
+.act img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#e6e9f0}
+.act .row{display:flex;align-items:center;gap:12px;padding:12px 14px}
 .act:hover{border-color:#cfd8ea}
 .act:has(input:checked){border-color:var(--teal);background:#f0fafb}
 .act input{width:22px;height:22px;accent-color:var(--teal);flex:none}
@@ -65,9 +68,9 @@ footer a{color:var(--navy)}
 <main class="wrap">
 <form id="f" novalidate>
   <h2>🌿 Sapanca</h2>
-  <div id="sapanca"></div>
+  <div id="sapanca" class="grid"></div>
   <h2>🌆 Istanbul</h2>
-  <div id="istanbul"></div>
+  <div id="istanbul" class="grid"></div>
 
   <h2>Tes informations</h2>
   <div class="card">
@@ -75,7 +78,7 @@ footer a{color:var(--navy)}
     <input type="text" id="name" autocomplete="name" required maxlength="80">
     <label class="f" for="phone">Téléphone (WhatsApp) *</label>
     <input type="tel" id="phone" autocomplete="tel" required maxlength="25" placeholder="+33 6 12 34 56 78">
-    <p class="note">Les prix sont indicatifs, par personne, et peuvent varier selon le prestataire et la taille du groupe. Paiement sur place.</p>
+    <p class="note">Les prix sont indicatifs, par personne, et peuvent varier selon le prestataire et la taille du groupe. Paiement sur place. Photos d'illustration.</p>
     <p class="err" id="err" role="alert"></p>
   </div>
 </form>
@@ -97,7 +100,7 @@ const ACTIVITIES = {
     ["terrace", "🌄", "Glass Terrace", 4, 6]
   ],
   istanbul: [
-    ["shooting", "🎯", "Shooting", 30, 30],
+    ["photoshoot", "📸", "Séance photo", 30, 30],
     ["hammam", "🧖", "Hammam", 40, 40],
     ["citytour", "🚌", "City Tour", 10, 10]
   ]
@@ -110,7 +113,7 @@ for (const zone in ACTIVITIES) {
   for (const [id, ico, name, min, max] of ACTIVITIES[zone]) {
     all.push({ id, name, min, max, zone });
     box.insertAdjacentHTML("beforeend",
-      `<label class="act"><input type="checkbox" value="${id}"><span class="ico" aria-hidden="true">${ico}</span><span class="name">${name}</span><span class="price">${range(min, max)}</span></label>`);
+      `<label class="act"><img src="img/${id}.jpg" alt="${name}" width="720" height="405" loading="lazy"><span class="row"><input type="checkbox" value="${id}"><span class="ico" aria-hidden="true">${ico}</span><span class="name">${name}</span><span class="price">${range(min, max)}</span></span></label>`);
   }
 }
 const picked = () => all.filter(a => document.querySelector(`input[value="${a.id}"]`).checked);
