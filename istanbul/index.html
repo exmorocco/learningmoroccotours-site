@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activités Istanbul & Sapanca – LearningTrip × Learning Morocco Tours</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Réservation des activités optionnelles du voyage LearningTrip à Istanbul et Sapanca.">
+<meta name="theme-color" content="#12306b">
+<link rel="icon" type="image/png" sizes="32x32" href="../brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
+<style>
+:root{--navy:#12306b;--navy-2:#0b1f47;--teal:#1fa3b5;--gold:#f5b225;--sand:#f7f1e6;--ink:#1d2433;--muted:#5d6678;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--sand);line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{width:min(760px,100% - 28px);margin-inline:auto}
+header{background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:72px}
+header img{height:52px;width:auto}
+header small{font-size:.78rem;color:var(--muted);text-align:right}
+.hero{position:relative;color:#fff;padding:56px 0 48px;background:var(--navy-2) url(hagia-sophia.jpg) center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,71,.55),rgba(11,31,71,.9))}
+.hero .wrap{position:relative}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.15;margin:.4rem 0 .7rem}
+.hero p{opacity:.92;max-width:560px}
+main{padding:28px 0 140px}
+h2{font-family:"Playfair Display",Georgia,serif;color:var(--navy);font-size:1.4rem;margin:26px 0 12px}
+.act{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid transparent;border-radius:var(--r);padding:14px 16px;margin-bottom:10px;cursor:pointer;box-shadow:0 4px 14px rgba(11,31,71,.06);transition:.15s}
+.act:hover{border-color:#cfd8ea}
+.act:has(input:checked){border-color:var(--teal);background:#f0fafb}
+.act input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+.act .ico{font-size:1.6rem;flex:none}
+.act .name{font-weight:600;flex:1}
+.act .price{font-weight:700;color:var(--navy);white-space:nowrap}
+.card{background:#fff;border-radius:var(--r);padding:18px 16px;box-shadow:0 4px 14px rgba(11,31,71,.06)}
+label.f{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+label.f:first-child{margin-top:0}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;padding:.75rem .9rem;border:1.5px solid #cfd8ea;border-radius:10px;background:#fff}
+input:focus,textarea:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.note{font-size:.85rem;color:var(--muted);margin-top:10px}
+.err{color:#b42318;font-weight:600;font-size:.9rem;margin-top:10px;min-height:1.2em}
+.bar{position:fixed;inset:auto 0 0;background:#fff;box-shadow:0 -4px 20px rgba(0,0,0,.1);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.total small{display:block;font-size:.75rem;color:var(--muted)}
+.total strong{font-size:1.3rem;color:var(--navy)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.3rem;border-radius:999px;font:inherit;font-weight:700;border:0;cursor:pointer;background:#25d366;color:#fff}
+.btn:hover{background:#1ebe5a}
+footer{text-align:center;font-size:.85rem;color:var(--muted);padding:10px 0 0}
+footer a{color:var(--navy)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img src="learningtrip-logo.png" alt="LearningTrip" width="95" height="52">
+  <small>Organisation sur place<br><strong>Learning Morocco Tours</strong></small>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">L'Expérience Istanbul</span>
+  <h1>Réserve tes activités optionnelles</h1>
+  <p>Coche les activités qui t'intéressent, remplis ton nom et envoie ta réservation sur WhatsApp. On te confirme rapidement.</p>
+</div></section>
+
+<main class="wrap">
+<form id="f" novalidate>
+  <h2>🌿 Sapanca</h2>
+  <div id="sapanca"></div>
+  <h2>🌆 Istanbul</h2>
+  <div id="istanbul"></div>
+
+  <h2>Tes informations</h2>
+  <div class="card">
+    <label class="f" for="name">Nom et prénom *</label>
+    <input type="text" id="name" autocomplete="name" required maxlength="80">
+    <label class="f" for="phone">Téléphone (WhatsApp) *</label>
+    <input type="tel" id="phone" autocomplete="tel" required maxlength="25" placeholder="+33 6 12 34 56 78">
+    <p class="note">Les prix sont indicatifs, par personne, et peuvent varier selon le prestataire et la taille du groupe. Paiement sur place.</p>
+    <p class="err" id="err" role="alert"></p>
+  </div>
+</form>
+<footer><p>Questions ? <a href="https://wa.me/212649497046">WhatsApp +212 649 497 046</a><br>Voyage LearningTrip, organisé sur place par <a href="https://learningmoroccotours.com/">Learning Morocco Tours</a></p></footer>
+</main>
+
+<div class="bar"><div class="wrap">
+  <div class="total"><small>Total estimé / personne</small><strong id="total">0 €</strong></div>
+  <button class="btn" type="submit" form="f">Envoyer sur WhatsApp</button>
+</div></div>
+
+<script>
+// Edit prices here: [min, max] in EUR per person.
+const ACTIVITIES = {
+  sapanca: [
+    ["quad", "🏎️", "Quad", 25, 35],
+    ["zipline", "🪂", "Zipline", 20, 25],
+    ["cable", "🚠", "Téléphérique", 5, 7],
+    ["terrace", "🌄", "Glass Terrace", 4, 6]
+  ],
+  istanbul: [
+    ["shooting", "🎯", "Shooting", 30, 30],
+    ["hammam", "🧖", "Hammam", 40, 40],
+    ["citytour", "🚌", "City Tour", 10, 10]
+  ]
+};
+const WHATSAPP = "212649497046";
+const range = (a, b) => a === b ? a + " €" : a + "–" + b + " €";
+const all = [];
+for (const zone in ACTIVITIES) {
+  const box = document.getElementById(zone);
+  for (const [id, ico, name, min, max] of ACTIVITIES[zone]) {
+    all.push({ id, name, min, max, zone });
+    box.insertAdjacentHTML("beforeend",
+      `<label class="act"><input type="checkbox" value="${id}"><span class="ico" aria-hidden="true">${ico}</span><span class="name">${name}</span><span class="price">${range(min, max)}</span></label>`);
+  }
+}
+const picked = () => all.filter(a => document.querySelector(`input[value="${a.id}"]`).checked);
+function update() {
+  const p = picked();
+  document.getElementById("total").textContent =
+    range(p.reduce((s, a) => s + a.min, 0), p.reduce((s, a) => s + a.max, 0));
+}
+document.getElementById("f").addEventListener("change", update);
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const err = document.getElementById("err");
+  const val = id => document.getElementById(id).value.trim();
+  const p = picked();
+  if (!p.length) { err.textContent = "Choisis au moins une activité."; return; }
+  if (val("name").length < 2) { err.textContent = "Indique ton nom et prénom."; document.getElementById("name").focus(); return; }
+  const phone = val("phone");
+  if (!/^\+?[0-9 ().-]{8,20}$/.test(phone)) { err.textContent = "Numéro de téléphone invalide."; document.getElementById("phone").focus(); return; }
+  err.textContent = "";
+  const lines = [
+    "Réservation activités – LearningTrip Istanbul",
+    "Nom : " + val("name"),
+    "Téléphone : " + phone,
+    "",
+    ...p.map(a => "• " + a.name + " (" + (a.zone === "sapanca" ? "Sapanca" : "Istanbul") + ") : " + range(a.min, a.max)),
+    "",
+    "Total estimé : " + document.getElementById("total").textContent
+  ];
+  location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
+});
+</script>
+</body>
+</html>
