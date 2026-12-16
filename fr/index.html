@@ -8,6 +8,8 @@
 <link rel="canonical" href="https://learningmoroccotours.com/fr/">
 <link rel="alternate" hreflang="en" href="https://learningmoroccotours.com/">
 <link rel="alternate" hreflang="fr" href="https://learningmoroccotours.com/fr/">
+<link rel="alternate" hreflang="es" href="https://learningmoroccotours.com/es/">
+<link rel="alternate" hreflang="de" href="https://learningmoroccotours.com/de/">
 <link rel="alternate" hreflang="x-default" href="https://learningmoroccotours.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://learningmoroccotours.com/fr/">
@@ -148,7 +150,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 .foot nav{display:flex;gap:1.4rem;flex-wrap:wrap}
 .wa{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:.2s}
 .wa:hover{transform:scale(1.08)}
-.reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
+.reveal{opacity:1;transform:none}.hero{isolation:isolate;background:#12306b}.tag{color:#845900}.card a{color:#087c8a}.menu{gap:1rem}.menu a:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #087c8a;outline-offset:3px}.skip{position:absolute;left:8px;top:-100px;z-index:100;background:#fff;color:#12306b;padding:10px}.skip:focus{top:8px}@media(max-width:1100px){.burger{display:block}.menu{position:fixed;inset:76px 0 auto;background:#fff;flex-direction:column;padding:1rem;gap:.8rem;max-height:calc(100vh - 76px);overflow:auto;display:none}.menu.open{display:flex}.menu a{color:var(--ink)!important}}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 @media (max-width:980px){
@@ -182,12 +184,12 @@ header .menu a{color:var(--ink)}header .burger{color:var(--navy)}
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
-function lmGA(){gtag('consent','update',{analytics_storage:'granted'});const t=document.createElement('script');t.async=1;t.src='https://www.googletagmanager.com/gtag/js?id=G-MQXP3ZD3LR';document.head.append(t)}
+let gaLoaded=false;function lmGA(){if(gaLoaded)return;gaLoaded=true;gtag('consent','update',{analytics_storage:'granted'});const t=document.createElement('script');t.async=1;t.src='https://www.googletagmanager.com/gtag/js?id=G-MQXP3ZD3LR';document.head.append(t)}
 try{if(localStorage.getItem('lm-consent')==='yes')addEventListener('load',lmGA)}catch(e){}
 gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
 </script>
 </head>
-<body>
+<body><a class="skip" href="#main">Aller au contenu</a>
 
 <header id="top">
  <div class="wrap nav">
@@ -201,13 +203,13 @@ gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
    <li><a href="#why">Pourquoi nous</a></li>
    <li><a href="#experiences">Expériences</a></li>
    <li><a href="#reviews">Avis</a></li>
-   <li><a href="/" hreflang="en" lang="en" title="English version">EN</a></li>
+   <li><a href="/" hreflang="en" lang="en" title="English version">EN</a></li><li><a href="/es/" hreflang="es" lang="es">ES</a> · <a href="/de/" hreflang="de" lang="de">DE</a></li>
    <li><a class="btn btn-gold" href="#contact">Demander un devis</a></li>
   </ul>
  </div>
 </header>
 
-<main>
+<main id="main">
 <section class="hero">
  <img src="../img/chefchaouen-viewpoint.jpg" srcset="../img/chefchaouen-viewpoint-s.jpg 720w, ../img/chefchaouen-viewpoint.jpg 1300w" sizes="100vw" alt="Groupe d’étudiants au belvédère de Chefchaouen, la ville bleue du Maroc" fetchpriority="high">
  <div class="wrap">
@@ -219,7 +221,7 @@ gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
    <a class="btn btn-ghost" href="https://wa.me/212649497046?text=Bonjour%20Learning%20Morocco%20Tours%2C%20je%20souhaite%20des%20informations%20sur%20un%20voyage%20scolaire." target="_blank" rel="noopener">Écrire sur WhatsApp</a>
   </div>
   <div class="trust">
-   <span><strong>★ 5.0</strong> 85 avis Google</span>
+   <span><strong>★ 5.0</strong> 85 avis Google · Explore Morocco DMC</span>
    <span><strong>63</strong> programmes réalisés</span>
    <span><strong>2019</strong> sur le terrain depuis</span>
   </div>
@@ -256,17 +258,18 @@ gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
    <p class="lead">Chaque séjour est construit autour de votre référentiel, de vos objectifs pédagogiques, du nombre d’élèves et de votre budget, avec encadrement et logistique assurés par notre équipe.</p>
   </div>
   <div class="cards">
-   <article class="card reveal"><img src="../img/chefchaouen-viewpoint.jpg" srcset="../img/chefchaouen-viewpoint-s.jpg 720w, ../img/chefchaouen-viewpoint.jpg 1300w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 33vw" alt="Groupe d’étudiants surplombant la ville bleue de Chefchaouen" loading="lazy"><div><span class="tag">Écoles &amp; universités</span><h3>Voyages d’études</h3><p>Visites, conférences et workshops liés à votre programme, avec hébergement, transport et encadrement inclus.</p><a href="#contact" data-type="Educational study trip">Préparer un voyage →</a></div></article>
-   <article class="card reveal"><img src="../img/chefchaouen-sign.jpg" srcset="../img/chefchaouen-sign-s.jpg 720w, ../img/chefchaouen-sign.jpg 1300w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 33vw" alt="Étudiants devant le panneau de Chefchaouen" loading="lazy"><div><span class="tag">Formation professionnelle · CFA</span><h3>Mobilité apprentis &amp; Erasmus+</h3><p>Mobilité internationale pour apprentis et étudiants en formation professionnelle : visites d’entreprises, workshops métiers et immersion culturelle.</p><a href="#contact" data-type="Apprentice / Erasmus+ mobility">Préparer une mobilité →</a></div></article>
-   <article class="card reveal"><img src="../img/lecture.webp" srcset="../img/lecture-s.jpg 720w, ../img/lecture.webp 1300w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 33vw" alt="Étudiants assistant à une conférence universitaire" loading="lazy"><div><span class="tag">Découverte professionnelle</span><h3>Visites d’entreprises &amp; d’universités</h3><p>Visites d’entreprises et d’universités marocaines, rencontres avec des professionnels et séminaires sur les métiers de demain.</p><a href="#contact" data-type="Company & university visits">Organiser des visites →</a></div></article>
-   <article class="card reveal"><img src="../img/p142.jpg" srcset="../img/p142-s.jpg 720w, ../img/p142.jpg 1300w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 33vw" alt="Étudiants autour d’un feu de camp le soir" loading="lazy"><div><span class="tag">Culture &amp; langue</span><h3>Immersion culturelle &amp; linguistique</h3><p>Médinas de Tanger, Chefchaouen et Fès, ateliers d’artisans, cuisine marocaine et initiation à l’arabe et à la darija.</p><a href="#contact" data-type="Cultural & language immersion">Découvrir →</a></div></article>
-   <article class="card reveal"><img src="../img/p173.jpg" srcset="../img/p173-s.jpg 720w, ../img/p173.jpg 1300w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 33vw" alt="Groupe d’étudiants réunis au coucher du soleil" loading="lazy"><div><span class="tag">Citoyenneté</span><h3>Projets solidaires &amp; volontariat</h3><p>Des projets utiles avec des associations et écoles locales qui développent l’empathie, l’esprit d’équipe et la citoyenneté mondiale.</p><a href="#contact" data-type="Volunteering / social project">Monter un projet →</a></div></article>
-   <article class="card reveal"><img src="../img/p184.jpg" srcset="../img/p184-s.jpg 720w, ../img/p184.jpg 1300w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 33vw" alt="Caravane de dromadaires dans les dunes dorées" loading="lazy"><div><span class="tag">Cohésion</span><h3>Journées aventure étudiantes</h3><p>Balades à dromadaire, sandboard et quad encadrés pour souder la classe et clôturer le séjour en beauté.</p><a href="#contact" data-type="Student adventure & team building">Ajouter une aventure →</a></div></article>
+   <article class="card reveal"><img src="../img/chefchaouen-viewpoint.jpg" srcset="../img/chefchaouen-viewpoint-s.jpg 720w, ../img/chefchaouen-viewpoint.jpg 1300w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 33vw" alt="Groupe d’étudiants surplombant la ville bleue de Chefchaouen" loading="lazy"><div><span class="tag">Écoles &amp; universités</span><h3>Voyages d’études</h3><p>Visites, conférences et workshops liés à votre programme, avec hébergement, transport et encadrement inclus.</p><a href="/fr/school-trips/">Voir le programme →</a></div></article>
+   <article class="card reveal"><img src="../img/chefchaouen-sign.jpg" srcset="../img/chefchaouen-sign-s.jpg 720w, ../img/chefchaouen-sign.jpg 1300w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 33vw" alt="Étudiants devant le panneau de Chefchaouen" loading="lazy"><div><span class="tag">Formation professionnelle · CFA</span><h3>Mobilité apprentis &amp; Erasmus+</h3><p>Mobilité internationale pour apprentis et étudiants en formation professionnelle : visites d’entreprises, workshops métiers et immersion culturelle.</p><a href="/fr/erasmus-mobility/">Voir le programme →</a></div></article>
+   <article class="card reveal"><img src="../img/lecture.webp" srcset="../img/lecture-s.jpg 720w, ../img/lecture.webp 1300w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 33vw" alt="Étudiants assistant à une conférence universitaire" loading="lazy"><div><span class="tag">Découverte professionnelle</span><h3>Visites d’entreprises &amp; d’universités</h3><p>Visites d’entreprises et d’universités marocaines, rencontres avec des professionnels et séminaires sur les métiers de demain.</p><a href="/fr/company-university-visits/">Voir le programme →</a></div></article>
+   <article class="card reveal"><img src="../img/p142.jpg" srcset="../img/p142-s.jpg 720w, ../img/p142.jpg 1300w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 33vw" alt="Étudiants autour d’un feu de camp le soir" loading="lazy"><div><span class="tag">Culture &amp; langue</span><h3>Immersion culturelle &amp; linguistique</h3><p>Médinas de Tanger, Chefchaouen et Fès, ateliers d’artisans, cuisine marocaine et initiation à l’arabe et à la darija.</p><a href="/fr/cultural-language-immersion/">Voir le programme →</a></div></article>
+   <article class="card reveal"><img src="../img/p173.jpg" srcset="../img/p173-s.jpg 720w, ../img/p173.jpg 1300w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 33vw" alt="Groupe d’étudiants réunis au coucher du soleil" loading="lazy"><div><span class="tag">Citoyenneté</span><h3>Projets solidaires &amp; volontariat</h3><p>Des projets utiles avec des associations et écoles locales qui développent l’empathie, l’esprit d’équipe et la citoyenneté mondiale.</p><a href="/fr/community-projects/">Voir le programme →</a></div></article>
+   <article class="card reveal"><img src="../img/p184.jpg" srcset="../img/p184-s.jpg 720w, ../img/p184.jpg 1300w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 33vw" alt="Caravane de dromadaires dans les dunes dorées" loading="lazy"><div><span class="tag">Cohésion</span><h3>Journées aventure étudiantes</h3><p>Balades à dromadaire, sandboard et quad encadrés pour souder la classe et clôturer le séjour en beauté.</p><a href="/fr/student-adventure-trips/">Voir le programme →</a></div></article>
   </div>
  </div>
 </section>
 
 <!-- 2. WHY WE'RE GOOD -->
+<section id="resources" class="bg-sand"><div class="wrap"><h2>Programmes et ressources</h2><div class="ctas" style="margin-top:1.25rem"><a href="/fr/school-trips/" class="btn btn-navy">Voyages scolaires au Maroc</a><a href="/fr/university-study-trips/" class="btn btn-navy">Voyages d’études universitaires au Maroc</a><a href="/fr/erasmus-mobility/" class="btn btn-navy">Mobilité Erasmus+ et enseignement professionnel au Maroc</a><a href="/fr/company-university-visits/" class="btn btn-navy">Visites d’entreprises et d’universités au Maroc</a><a href="/fr/cultural-language-immersion/" class="btn btn-navy">Immersion culturelle et linguistique au Maroc</a><a href="/fr/community-projects/" class="btn btn-navy">Projets solidaires et apprentissage au Maroc</a><a href="/fr/student-adventure-trips/" class="btn btn-navy">Séjours aventure pour étudiants au Maroc</a><a href="/fr/graduation-trips/" class="btn btn-navy">Voyages de fin d’études au Maroc</a><a href="/fr/geography-field-trips/" class="btn btn-navy">Voyages de terrain en géographie au Maroc</a><a href="/fr/partners/" class="btn btn-navy">Partenaires de voyages éducatifs au Maroc</a><a href="/fr/student-safety/" class="btn btn-navy">Sécurité des élèves et préparation des voyages</a><a href="/fr/planning-guide/" class="btn btn-navy">Comment organiser un voyage scolaire au Maroc</a><a href="/fr/booking-information/" class="btn btn-navy">Informations de réservation pour groupes scolaires</a><a href="/fr/privacy/" class="btn btn-navy">Confidentialité et cookies</a></div></div></section>
 <section id="why" class="why">
  <div class="wrap">
   <div class="reveal">
@@ -339,7 +342,7 @@ gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
   <div class="center reveal">
    <span class="eyebrow">Ce que disent les groupes</span>
    <h2>Noté 5,0 sur Google</h2>
-   <p class="lead">85 avis de voyageurs, groupes et partenaires.</p>
+   <p class="lead">Avis Google affichés pour Explore Morocco DMC, marque mère ; les témoignages ne sont pas tous propres aux voyages scolaires.</p>
   </div>
   <div class="reviews">
    <figure class="review reveal"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>« Nous avons passé un séjour magique. Plus qu’un simple guide, un véritable compagnon de voyage, toujours aux petits soins. »</blockquote><cite>Ryan Joan</cite><small>Avis Google</small></figure>
@@ -375,20 +378,20 @@ gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
     <li>🕘 Disponible 24h/24, 7j/7</li>
    </ul>
   </div>
-  <form id="quote" class="reveal" novalidate>
+  <form id="quote" class="reveal" >
    <h3>Présentez-nous vos élèves</h3>
-   <label>Nom complet<input name="name" required autocomplete="name"></label>
-   <label>Établissement / entreprise<input name="org" autocomplete="organization" placeholder="CFA, lycée, université…"></label>
+   <label>Nom complet<input name="name" required maxlength="100" autocomplete="name"></label>
+   <label>Établissement / entreprise<input name="org" required maxlength="150" autocomplete="organization" placeholder="CFA, lycée, université…"></label>
    <label>Email<input name="email" type="email" required autocomplete="email"></label>
    <label>Téléphone / WhatsApp<input name="phone" type="tel" autocomplete="tel"></label>
    <label>Type de séjour<select name="type"><option value="Educational study trip">Voyage d’études</option><option value="Apprentice / Erasmus+ mobility">Mobilité apprentis / Erasmus+</option><option value="Company &amp; university visits">Visites d’entreprises &amp; d’universités</option><option value="Cultural &amp; language immersion">Immersion culturelle &amp; linguistique</option><option value="Volunteering / social project">Projet solidaire / volontariat</option><option value="Student adventure &amp; team building">Journée aventure &amp; cohésion</option><option value="Other">Autre</option></select></label>
-   <label>Nombre d’élèves<input name="size" type="number" min="1" placeholder="ex. 25"></label>
+   <label>Nombre d’élèves<input name="size" type="number" min="1" max="1000" placeholder="ex. 25"></label>
    <label>Dates du séjour<input name="dates" placeholder="ex. mars 2027, 6 nuits"></label>
    <label>Budget par personne<input name="budget" placeholder="Optionnel"></label>
-   <label class="full">Votre projet<textarea name="msg" rows="4" placeholder="Objectifs pédagogiques, villes souhaitées, demandes particulières…"></textarea></label>
+   <label class="full">Votre projet<textarea name="msg" maxlength="2000" rows="4" placeholder="Objectifs pédagogiques, villes souhaitées, demandes particulières…"></textarea></label>
    <button class="btn btn-gold full" type="submit">Envoyer via WhatsApp →</button>
    <a class="btn btn-navy full" id="mailbtn" href="mailto:contact@exploremoroccodmc.com">Ou envoyer par e-mail</a>
-   <p class="note full">Vos données servent uniquement à répondre à votre demande.</p>
+   <p class="note full">Votre demande est préparée dans WhatsApp ou votre messagerie ; vous devez ensuite l’envoyer. Ne saisissez aucune donnée sensible d’élève. <a href="/fr/privacy/">Confidentialité</a>.</p>
   </form>
  </div>
 </section>
@@ -397,7 +400,7 @@ gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
 <footer>
  <div class="wrap foot">
   <div><img src="../brand/logo-lmt.jpg" alt="Learning Morocco Tours" width="230" height="53" loading="lazy" style="background:#f8f7f2;border-radius:10px;padding:6px 10px;box-sizing:content-box;margin-bottom:.8rem">Une marque d’ <a href="https://exploremoroccodmc.com/" target="_blank" rel="noopener">Explore Morocco DMC LLC</a><br>© <span id="y">2026</span> Tous droits réservés.</div>
-  <nav><a href="#about">À propos</a><a href="#programs">Programmes</a><a href="#why">Pourquoi nous</a><a href="#contact">Contact</a><a href="https://www.youtube.com/@EXMorocco" target="_blank" rel="noopener">YouTube</a></nav>
+  <nav><a href="#about">À propos</a><a href="#programs">Programmes</a><a href="#why">Pourquoi nous</a><a href="#contact">Contact</a><a href="https://www.youtube.com/@EXMorocco" target="_blank" rel="noopener">YouTube</a><a href="/fr/privacy/">Confidentialité</a><a href="/fr/booking-information/">Réservation</a><button type="button" id="cookie-settings" style="font:inherit;background:none;color:inherit;border:0;text-decoration:underline;cursor:pointer">Réglages cookies</button></nav>
  </div>
 </footer>
 
@@ -412,17 +415,19 @@ m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.classList.remove('open');b.s
 document.getElementById('y').textContent=new Date().getFullYear();
 // program cards preselect the trip type in the form
 document.querySelectorAll('[data-type]').forEach(a=>a.addEventListener('click',()=>{document.querySelector('[name=type]').value=a.dataset.type}));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));}
 // shortcut: form goes to WhatsApp/email (no server); add a PHP mailer or form service if you want inbox delivery
 const f=document.getElementById('quote');
+const requested=new URL(location.href).searchParams.get('trip');if(requested&&Array.from(f.elements.type.options).some(o=>o.value===requested))f.elements.type.value=requested;
+const track=(method)=>{try{if(localStorage.getItem('lm-consent')==='yes')gtag('event','contact_intent',{method})}catch(_){}};
 const text=()=>{const d=new FormData(f);return encodeURIComponent(`Bonjour Learning Morocco Tours,\n\nNom : ${d.get('name')}\nÉtablissement : ${d.get('org')}\nEmail : ${d.get('email')}\nTéléphone : ${d.get('phone')}\nSéjour : ${d.get('type')}\nParticipants : ${d.get('size')}\nDates : ${d.get('dates')}\nBudget : ${d.get('budget')}\n\n${d.get('msg')}`)};
-f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;gtag('event','generate_lead',{method:'whatsapp'});window.open('https://wa.me/212649497046?text='+text(),'_blank','noopener')});
-document.getElementById('mailbtn').addEventListener('click',e=>{if(!f.reportValidity()){e.preventDefault();return}gtag('event','generate_lead',{method:'email'});e.currentTarget.href='mailto:contact@exploremoroccodmc.com?subject=Demande%20de%20devis%20-%20Learning%20Morocco%20Tours&body='+text()});
+f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;track('whatsapp');window.open('https://wa.me/212649497046?text='+text(),'_blank','noopener')});
+document.getElementById('mailbtn').addEventListener('click',e=>{if(!f.reportValidity()){e.preventDefault();return}track('email');e.currentTarget.href='mailto:contact@exploremoroccodmc.com?subject=Demande%20de%20devis%20-%20Learning%20Morocco%20Tours&body='+text()});
 // GDPR: Analytics only after consent (consent mode default = denied)
-(()=>{let c;try{c=localStorage.getItem('lm-consent')}catch(e){}if(c)return;const fr=document.documentElement.lang==='fr',d=document.createElement('div');d.className='cookie';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+function cookiePrompt(force=false){let c;try{c=localStorage.getItem('lm-consent')}catch(e){}if((c&&!force)||document.querySelector('.cookie'))return;const fr=document.documentElement.lang==='fr',d=document.createElement('div');d.className='cookie';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
 d.innerHTML=`<p>${fr?'Nous utilisons des cookies de mesure d’audience (Google Analytics) pour améliorer ce site.':'We use analytics cookies (Google Analytics) to improve this site.'}</p><button data-v="no">${fr?'Refuser':'Decline'}</button><button data-v="yes">${fr?'Accepter':'Accept'}</button>`;
-d.onclick=e=>{const v=e.target.dataset.v;if(!v)return;try{localStorage.setItem('lm-consent',v)}catch(_){}if(v==='yes')lmGA();d.remove()};document.body.append(d)})();
+d.onclick=e=>{const v=e.target.dataset.v;if(!v)return;try{localStorage.setItem('lm-consent',v)}catch(_){}if(v==='yes'){window['ga-disable-G-MQXP3ZD3LR']=false;gtag('consent','update',{analytics_storage:'granted'});lmGA()}else{gtag('consent','update',{analytics_storage:'denied'});window['ga-disable-G-MQXP3ZD3LR']=true;if(c==='yes')location.reload()}d.remove()};document.body.append(d)}cookiePrompt();document.getElementById('cookie-settings')?.addEventListener('click',()=>cookiePrompt(true));
 </script>
 </body>
 </html>
