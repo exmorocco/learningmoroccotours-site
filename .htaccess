@@ -18,3 +18,9 @@ Redirect 301 /explorer-les-destinations-educatives-un-voyage-inoubliable/ https:
 Redirect 301 /decouvrez-les-ravissants-voyages-educatifs-a-travers-le-monde/ https://learningmoroccotours.com/fr/
 RedirectMatch 410 ^/(hello-world[^/]*|wp-login\.php|wp-admin|xmlrpc\.php|feed|comments|category|author|tag)(/.*)?$
 </IfModule>
+
+# Retired mobility URLs: preserve existing links without advertising the former programme
+<IfModule mod_alias.c>
+RedirectMatch 301 ^/erasmus-mobility/?$ https://learningmoroccotours.com/vocational-trips/
+RedirectMatch 301 ^/fr/erasmus-mobility/?$ https://learningmoroccotours.com/fr/vocational-trips/
+</IfModule>
