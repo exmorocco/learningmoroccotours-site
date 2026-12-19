@@ -26,7 +26,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" as="image" href="img/chefchaouen-viewpoint.jpg" imagesrcset="img/chefchaouen-viewpoint-s.jpg 720w, img/chefchaouen-viewpoint.jpg 1300w" imagesizes="100vw">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TravelAgency","name":"Learning Morocco Tours","alternateName":"Learning Morocco by Explore Morocco DMC","url":"https://learningmoroccotours.com/","image":"https://learningmoroccotours.com/img/chefchaouen-viewpoint.jpg","telephone":"+212649497046","email":"contact@exploremoroccodmc.com","description":"Student travel specialist in Morocco: study trips, university and company visits and international mobility for schools, universities and vocational training centres.","logo":"https://learningmoroccotours.com/brand/logo-lmt.jpg","foundingDate":"2019","parentOrganization":{"@type":"Organization","name":"Explore Morocco DMC LLC","url":"https://exploremoroccodmc.com/"},"address":{"@type":"PostalAddress","streetAddress":"App 14, Bloc 2, Av. Moulay Ismail Abraj","addressLocality":"Tangier","postalCode":"90000","addressCountry":"MA"},"areaServed":"Morocco","openingHours":"Mo-Su 00:00-23:59","sameAs":["https://www.youtube.com/@EXMorocco","https://exploremoroccodmc.com/"]}
+{"@context":"https://schema.org","@type":"TravelAgency","name":"Learning Morocco Tours","alternateName":"Learning Morocco by Explore Morocco DMC","url":"https://learningmoroccotours.com/","image":"https://learningmoroccotours.com/img/chefchaouen-viewpoint.jpg","telephone":"+212649497046","email":"learning@exploremoroccodmc.com","description":"Student travel specialist in Morocco: study trips, university and company visits and international mobility for schools, universities and vocational training centres.","logo":"https://learningmoroccotours.com/brand/logo-lmt.jpg","foundingDate":"2019","parentOrganization":{"@type":"Organization","name":"Explore Morocco DMC LLC","url":"https://exploremoroccodmc.com/"},"address":{"@type":"PostalAddress","streetAddress":"App 14, Bloc 2, Av. Moulay Ismail Abraj","addressLocality":"Tangier","postalCode":"90000","addressCountry":"MA"},"areaServed":"Morocco","openingHours":"Mo-Su 00:00-23:59","sameAs":["https://www.youtube.com/@EXMorocco","https://exploremoroccodmc.com/"]}
 </script>
 <style>
 :root{--navy:#12306b;--navy-2:#0b1f47;--teal:#1fa3b5;--gold:#f5b225;--sand:#f7f1e6;--ink:#1d2433;--muted:#5d6678;--white:#fff;--r:16px;--shadow:0 12px 36px rgba(11,31,71,.12)}
@@ -372,7 +372,7 @@ gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
    <ul class="info">
     <li>📞 <a href="tel:+212649497046">+212 649 497 046</a></li>
     <li>💬 <a href="https://wa.me/212649497046" target="_blank" rel="noopener">WhatsApp: +212 649 497 046</a></li>
-    <li>✉️ <a href="mailto:contact@exploremoroccodmc.com">contact@exploremoroccodmc.com</a></li>
+    <li>✉️ <a href="mailto:learning@exploremoroccodmc.com">learning@exploremoroccodmc.com</a></li>
     <li>📍 App 14, Bloc 2, Av. Moulay Ismail Abraj, Tangier 90000, Morocco</li>
     <li>🕘 Open 24/7, every day</li>
    </ul>
@@ -389,7 +389,7 @@ gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
    <label>Budget per person<input name="budget" placeholder="Optional"></label>
    <label class="full">Your project<textarea name="msg" maxlength="2000" rows="4" placeholder="Learning objectives, cities you'd like to visit, special requests…"></textarea></label>
    <button class="btn btn-gold full" type="submit">Send via WhatsApp →</button>
-   <a class="btn btn-navy full" id="mailbtn" href="mailto:contact@exploremoroccodmc.com">Or send by email</a>
+   <a class="btn btn-navy full" id="mailbtn" href="mailto:learning@exploremoroccodmc.com">Or send by email</a>
    <p class="note full">Your message opens in WhatsApp or your email app; send it there to complete the request. Do not enter sensitive student information. <a href="/privacy/">Privacy information</a>.</p>
   </form>
  </div>
@@ -422,7 +422,7 @@ const requested=new URL(location.href).searchParams.get('trip');if(requested&&Ar
 const track=(method)=>{try{if(localStorage.getItem('lm-consent')==='yes')gtag('event','contact_intent',{method})}catch(_){}};
 const text=()=>{const d=new FormData(f);return encodeURIComponent(`Hello Learning Morocco Tours,\n\nName: ${d.get('name')}\nOrganisation: ${d.get('org')}\nEmail: ${d.get('email')}\nPhone: ${d.get('phone')}\nTrip: ${d.get('type')}\nGroup size: ${d.get('size')}\nDates: ${d.get('dates')}\nBudget: ${d.get('budget')}\n\n${d.get('msg')}`)};
 f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;track('whatsapp');window.open('https://wa.me/212649497046?text='+text(),'_blank','noopener')});
-document.getElementById('mailbtn').addEventListener('click',e=>{if(!f.reportValidity()){e.preventDefault();return}track('email');e.currentTarget.href='mailto:contact@exploremoroccodmc.com?subject=Trip%20request%20-%20Learning%20Morocco%20Tours&body='+text()});
+document.getElementById('mailbtn').addEventListener('click',e=>{if(!f.reportValidity()){e.preventDefault();return}track('email');e.currentTarget.href='mailto:learning@exploremoroccodmc.com?subject=Trip%20request%20-%20Learning%20Morocco%20Tours&body='+text()});
 // GDPR: Analytics only after consent (consent mode default = denied)
 function cookiePrompt(force=false){let c;try{c=localStorage.getItem('lm-consent')}catch(e){}if((c&&!force)||document.querySelector('.cookie'))return;const fr=document.documentElement.lang==='fr',d=document.createElement('div');d.className='cookie';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
 d.innerHTML=`<p>${fr?'Nous utilisons des cookies de mesure d’audience (Google Analytics) pour améliorer ce site.':'We use analytics cookies (Google Analytics) to improve this site.'}</p><button data-v="no">${fr?'Refuser':'Decline'}</button><button data-v="yes">${fr?'Accepter':'Accept'}</button>`;
