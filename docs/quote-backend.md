@@ -6,14 +6,14 @@ This branch adds /quote.php only. It does not modify the website forms, publish 
 
 1. Confirm this domain serves PHP 8.2 or later on its HTTPS web hosting. If it is static-only, do not deploy the route there.
 2. In a directory accessible only to the hosting account, **outside every public_html and every other public document root**, install the currently supported PHPMailer 7 release with Composer: `composer require phpmailer/phpmailer:^7`. Keep Composer files and vendor entirely in that private directory. Review Composer's audit result and use the lock file for reproducible installations. No credentials go in Composer or Git.
-3. Configure that directory's absolute path in the PHP process environment as `LMT_QUOTE_PRIVATE_DIR`. If the hosting plan cannot expose that server-side variable to PHP, do not make the path configurable by a request or place the private configuration under a public root. Use a hosting-supported PHP process variable instead.
-4. Make only the PHP hosting account able to read the directory and config, and able to write the quota file. Add `config.php` there using the following shape. Start at `enabled => false` and enter the secrets only on the host. The sender must be an approved, authenticated mailbox at the company domain. Use a new randomly generated secret of at least 32 bytes for the rate checks.
+3. Name that directory `lmt-quote-private` next to the domain's `public_html`. Use the physical sibling, not a symlink. With no process variable, the route accepts only this exact canonical sibling and only when it resides at the document root. Optionally set `LMT_QUOTE_PRIVATE_DIR` in the PHP server process to an absolute private directory instead. Never place config or vendor under a public web root.
+4. Make only the PHP hosting account able to read the directory and config, and able to write the quota file. Add `config.php` there using the following shape. Start at `enabled => false` and enter the secrets only on the host. The sender must be the dedicated authenticated Hostinger mailbox website@learningmoroccotours.com. Use a new randomly generated secret of at least 32 bytes for the rate checks.
 
 ```php
 <?php
 return [
     'enabled' => false,
-    'smtp_user' => 'REPLACE_WITH_APPROVED_MAILBOX@exploremoroccodmc.com',
+    'smtp_user' => 'website@learningmoroccotours.com',
     'smtp_password' => 'REPLACE_ON_HOST_ONLY',
     'rate_secret' => 'REPLACE_ON_HOST_ONLY',
 ];
