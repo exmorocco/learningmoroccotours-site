@@ -83,8 +83,15 @@ if ($input['website'] !== '' || !filter_var($input['email'], FILTER_VALIDATE_EMA
 // Boundary: canonical private directory, outside the whole active document root.
 $siteRoot = realpath((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''));
 $privatePath = getenv('LMT_QUOTE_PRIVATE_DIR');
-$private = is_string($privatePath) && str_starts_with($privatePath, '/')
-    ? realpath($privatePath) : false;
+$private = false;
+if (is_string($privatePath) && $privatePath !== '') {
+    $private = str_starts_with($privatePath, '/') ? realpath($privatePath) : false;
+} elseif ($siteRoot !== false && realpath(__DIR__) === $siteRoot) {
+    // Shared hosting without process env configuration: one named physical sibling.
+    $expected = dirname($siteRoot) . '/lmt-quote-private';
+    $fallback = realpath(dirname(__DIR__) . '/lmt-quote-private');
+    $private = $fallback === $expected ? $fallback : false;
+}
 if ($siteRoot === false || $private === false || $private === '/' ||
     $private === $siteRoot || str_starts_with($private, $siteRoot . '/') ||
     !is_file($private . '/config.php') || !is_file($private . '/vendor/autoload.php')) {
@@ -135,9 +142,7 @@ function lmt_admit(string $file, string $key): bool
 try {
     $config = require $private . '/config.php';
     if (!is_array($config) || ($config['enabled'] ?? false) !== true ||
-        !is_string($config['smtp_user'] ?? null) ||
-        !filter_var($config['smtp_user'], FILTER_VALIDATE_EMAIL) ||
-        !str_ends_with(strtolower($config['smtp_user']), '@exploremoroccodmc.com') ||
+        ($config['smtp_user'] ?? '') !== 'website@learningmoroccotours.com' ||
         !is_string($config['smtp_password'] ?? null) || $config['smtp_password'] === '' ||
         !is_string($config['rate_secret'] ?? null) || strlen($config['rate_secret']) < 32) {
         lmt_reply(503, 'service_unavailable');
