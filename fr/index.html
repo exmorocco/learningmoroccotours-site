@@ -188,7 +188,7 @@ let gaLoaded=false;function lmGA(){if(gaLoaded)return;gaLoaded=true;gtag('consen
 try{if(localStorage.getItem('lm-consent')==='yes')addEventListener('load',lmGA)}catch(e){}
 gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
 </script>
-<noscript><style>.reveal{opacity:1!important;transform:none!important}#wa-quote{display:none}</style></noscript></head>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}#wa-quote{display:none}</style></noscript><script src="/assets/direct-quote.js" defer></script></head>
 <body><a class="skip" href="#main">Aller au contenu</a>
 
 <header id="top">
@@ -379,7 +379,7 @@ gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
     <li>🕘 Disponible 24h/24, 7j/7</li>
    </ul>
   </div>
-  <form id="quote" class="reveal" method="post">
+  <form id="quote" class="reveal" method="post" data-direct-quote="disabled">
    <h3>Présentez-nous vos élèves</h3>
    <label>Nom complet<input name="name" required maxlength="100" autocomplete="name"></label>
    <label>Établissement / entreprise<input name="org" required maxlength="150" autocomplete="organization" placeholder="CFA, lycée, université…"></label>
@@ -392,7 +392,7 @@ gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
    <label class="full">Votre projet<textarea name="msg" maxlength="2000" rows="4" placeholder="Objectifs pédagogiques, villes souhaitées, demandes particulières…"></textarea></label>
    <button class="btn btn-gold full" id="wa-quote" type="submit" disabled>Ouvrir la demande dans WhatsApp</button>
    <a class="btn btn-navy full" id="mailbtn" href="mailto:learning@exploremoroccodmc.com">Ouvrir la demande dans ma messagerie</a>
-   <p class="note full">Votre demande est préparée dans WhatsApp ou votre messagerie ; vous devez ensuite l’envoyer. Ne saisissez aucune donnée sensible d’élève. <a href="/fr/privacy/">Confidentialité</a>.</p>
+   <p class="note full" data-direct-quote-note>Votre demande est préparée dans WhatsApp ou votre messagerie ; vous devez ensuite l’envoyer. Ne saisissez aucune donnée sensible d’élève. <a href="/fr/privacy/">Confidentialité</a>.</p>
   </form>
  </div>
 </section>
