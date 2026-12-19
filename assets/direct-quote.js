@@ -18,6 +18,7 @@
   if (note?.firstChild?.nodeType === 3) note.firstChild.nodeValue = alternatives + ' ';
   const trap = document.createElement('label');
   trap.hidden = true;
+  trap.style.display = 'none';
   trap.textContent = empty;
   const hp = document.createElement('input');
   hp.name = 'website';
