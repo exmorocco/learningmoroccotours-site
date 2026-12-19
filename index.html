@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learning Morocco Tours – Student Trips & Educational Travel in Morocco</title>
-<meta name="description" content="Student trips to Morocco: school study tours, university and company visits, vocational study trips and apprentice mobility. Tailor-made, supervised programmes by a local team in Tangier since 2019. Free quote.">
+<title>Student Trips to Morocco | Learning Morocco Tours</title>
+<meta name="description" content="Plan a tailored school or university trip to Morocco with a local team in Tangier. Explore study visits, language immersion and vocational programmes.">
 <link rel="canonical" href="https://learningmoroccotours.com/">
 <link rel="alternate" hreflang="en" href="https://learningmoroccotours.com/">
 <link rel="alternate" hreflang="fr" href="https://learningmoroccotours.com/fr/">
@@ -187,7 +187,7 @@ let gaLoaded=false;function lmGA(){if(gaLoaded)return;gaLoaded=true;gtag('consen
 try{if(localStorage.getItem('lm-consent')==='yes')addEventListener('load',lmGA)}catch(e){}
 gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
 </script>
-</head>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}#wa-quote{display:none}</style></noscript></head>
 <body><a class="skip" href="#main">Skip to content</a>
 
 <header id="top">
@@ -377,7 +377,7 @@ gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
     <li>🕘 Open 24/7, every day</li>
    </ul>
   </div>
-  <form id="quote" class="reveal" >
+  <form id="quote" class="reveal" method="post">
    <h3>Tell us about your students</h3>
    <label>Full name<input name="name" required maxlength="100" autocomplete="name"></label>
    <label>Organisation<input name="org" required maxlength="150" autocomplete="organization" placeholder="School, university, CFA…"></label>
@@ -388,8 +388,8 @@ gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
    <label>Travel dates<input name="dates" placeholder="e.g. March 2027, 6 nights"></label>
    <label>Budget per person<input name="budget" placeholder="Optional"></label>
    <label class="full">Your project<textarea name="msg" maxlength="2000" rows="4" placeholder="Learning objectives, cities you'd like to visit, special requests…"></textarea></label>
-   <button class="btn btn-gold full" type="submit">Send via WhatsApp →</button>
-   <a class="btn btn-navy full" id="mailbtn" href="mailto:learning@exploremoroccodmc.com">Or send by email</a>
+   <button class="btn btn-gold full" id="wa-quote" type="submit" disabled>Open request in WhatsApp</button>
+   <a class="btn btn-navy full" id="mailbtn" href="mailto:learning@exploremoroccodmc.com">Open request in my email app</a>
    <p class="note full">Your message opens in WhatsApp or your email app; send it there to complete the request. Do not enter sensitive student information. <a href="/privacy/">Privacy information</a>.</p>
   </form>
  </div>
@@ -422,6 +422,7 @@ const requested=new URL(location.href).searchParams.get('trip');if(requested&&Ar
 const track=(method)=>{try{if(localStorage.getItem('lm-consent')==='yes')gtag('event','contact_intent',{method})}catch(_){}};
 const text=()=>{const d=new FormData(f);return encodeURIComponent(`Hello Learning Morocco Tours,\n\nName: ${d.get('name')}\nOrganisation: ${d.get('org')}\nEmail: ${d.get('email')}\nPhone: ${d.get('phone')}\nTrip: ${d.get('type')}\nGroup size: ${d.get('size')}\nDates: ${d.get('dates')}\nBudget: ${d.get('budget')}\n\n${d.get('msg')}`)};
 f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;track('whatsapp');window.open('https://wa.me/212649497046?text='+text(),'_blank','noopener')});
+ document.getElementById('wa-quote').disabled=false;
 document.getElementById('mailbtn').addEventListener('click',e=>{if(!f.reportValidity()){e.preventDefault();return}track('email');e.currentTarget.href='mailto:learning@exploremoroccodmc.com?subject=Trip%20request%20-%20Learning%20Morocco%20Tours&body='+text()});
 // GDPR: Analytics only after consent (consent mode default = denied)
 function cookiePrompt(force=false){let c;try{c=localStorage.getItem('lm-consent')}catch(e){}if((c&&!force)||document.querySelector('.cookie'))return;const fr=document.documentElement.lang==='fr',d=document.createElement('div');d.className='cookie';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');

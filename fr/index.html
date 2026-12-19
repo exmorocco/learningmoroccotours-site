@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learning Morocco Tours – Voyages scolaires & mobilité étudiante au Maroc</title>
-<meta name="description" content="Voyages scolaires au Maroc : voyages d’études, visites d’entreprises et d’universités, voyages de formation pour apprentis et étudiants. Programmes encadrés sur mesure par une équipe locale à Tanger depuis 2019. Devis gratuit.">
+<title>Voyages scolaires au Maroc | Learning Morocco Tours</title>
+<meta name="description" content="Préparez votre voyage scolaire ou universitaire au Maroc avec une équipe à Tanger : visites d’études, immersion linguistique et formation.">
 <link rel="canonical" href="https://learningmoroccotours.com/fr/">
 <link rel="alternate" hreflang="en" href="https://learningmoroccotours.com/">
 <link rel="alternate" hreflang="fr" href="https://learningmoroccotours.com/fr/">
@@ -188,7 +188,7 @@ let gaLoaded=false;function lmGA(){if(gaLoaded)return;gaLoaded=true;gtag('consen
 try{if(localStorage.getItem('lm-consent')==='yes')addEventListener('load',lmGA)}catch(e){}
 gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
 </script>
-</head>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}#wa-quote{display:none}</style></noscript></head>
 <body><a class="skip" href="#main">Aller au contenu</a>
 
 <header id="top">
@@ -379,7 +379,7 @@ gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
     <li>🕘 Disponible 24h/24, 7j/7</li>
    </ul>
   </div>
-  <form id="quote" class="reveal" >
+  <form id="quote" class="reveal" method="post">
    <h3>Présentez-nous vos élèves</h3>
    <label>Nom complet<input name="name" required maxlength="100" autocomplete="name"></label>
    <label>Établissement / entreprise<input name="org" required maxlength="150" autocomplete="organization" placeholder="CFA, lycée, université…"></label>
@@ -390,8 +390,8 @@ gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
    <label>Dates du séjour<input name="dates" placeholder="ex. mars 2027, 6 nuits"></label>
    <label>Budget par personne<input name="budget" placeholder="Optionnel"></label>
    <label class="full">Votre projet<textarea name="msg" maxlength="2000" rows="4" placeholder="Objectifs pédagogiques, villes souhaitées, demandes particulières…"></textarea></label>
-   <button class="btn btn-gold full" type="submit">Envoyer via WhatsApp →</button>
-   <a class="btn btn-navy full" id="mailbtn" href="mailto:learning@exploremoroccodmc.com">Ou envoyer par e-mail</a>
+   <button class="btn btn-gold full" id="wa-quote" type="submit" disabled>Ouvrir la demande dans WhatsApp</button>
+   <a class="btn btn-navy full" id="mailbtn" href="mailto:learning@exploremoroccodmc.com">Ouvrir la demande dans ma messagerie</a>
    <p class="note full">Votre demande est préparée dans WhatsApp ou votre messagerie ; vous devez ensuite l’envoyer. Ne saisissez aucune donnée sensible d’élève. <a href="/fr/privacy/">Confidentialité</a>.</p>
   </form>
  </div>
@@ -424,6 +424,7 @@ const requested=new URL(location.href).searchParams.get('trip');if(requested&&Ar
 const track=(method)=>{try{if(localStorage.getItem('lm-consent')==='yes')gtag('event','contact_intent',{method})}catch(_){}};
 const text=()=>{const d=new FormData(f);return encodeURIComponent(`Bonjour Learning Morocco Tours,\n\nNom : ${d.get('name')}\nÉtablissement : ${d.get('org')}\nEmail : ${d.get('email')}\nTéléphone : ${d.get('phone')}\nSéjour : ${d.get('type')}\nParticipants : ${d.get('size')}\nDates : ${d.get('dates')}\nBudget : ${d.get('budget')}\n\n${d.get('msg')}`)};
 f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;track('whatsapp');window.open('https://wa.me/212649497046?text='+text(),'_blank','noopener')});
+ document.getElementById('wa-quote').disabled=false;
 document.getElementById('mailbtn').addEventListener('click',e=>{if(!f.reportValidity()){e.preventDefault();return}track('email');e.currentTarget.href='mailto:learning@exploremoroccodmc.com?subject=Demande%20de%20devis%20-%20Learning%20Morocco%20Tours&body='+text()});
 // GDPR: Analytics only after consent (consent mode default = denied)
 function cookiePrompt(force=false){let c;try{c=localStorage.getItem('lm-consent')}catch(e){}if((c&&!force)||document.querySelector('.cookie'))return;const fr=document.documentElement.lang==='fr',d=document.createElement('div');d.className='cookie';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
