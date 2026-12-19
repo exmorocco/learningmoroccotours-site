@@ -187,7 +187,7 @@ let gaLoaded=false;function lmGA(){if(gaLoaded)return;gaLoaded=true;gtag('consen
 try{if(localStorage.getItem('lm-consent')==='yes')addEventListener('load',lmGA)}catch(e){}
 gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
 </script>
-<noscript><style>.reveal{opacity:1!important;transform:none!important}#wa-quote{display:none}</style></noscript></head>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}#wa-quote{display:none}</style></noscript><script src="/assets/direct-quote.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 
 <header id="top">
@@ -377,7 +377,7 @@ gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
     <li>🕘 Open 24/7, every day</li>
    </ul>
   </div>
-  <form id="quote" class="reveal" method="post">
+  <form id="quote" class="reveal" method="post" data-direct-quote="disabled">
    <h3>Tell us about your students</h3>
    <label>Full name<input name="name" required maxlength="100" autocomplete="name"></label>
    <label>Organisation<input name="org" required maxlength="150" autocomplete="organization" placeholder="School, university, CFA…"></label>
@@ -390,7 +390,7 @@ gtag('js',new Date());gtag('config','G-MQXP3ZD3LR');
    <label class="full">Your project<textarea name="msg" maxlength="2000" rows="4" placeholder="Learning objectives, cities you'd like to visit, special requests…"></textarea></label>
    <button class="btn btn-gold full" id="wa-quote" type="submit" disabled>Open request in WhatsApp</button>
    <a class="btn btn-navy full" id="mailbtn" href="mailto:learning@exploremoroccodmc.com">Open request in my email app</a>
-   <p class="note full">Your message opens in WhatsApp or your email app; send it there to complete the request. Do not enter sensitive student information. <a href="/privacy/">Privacy information</a>.</p>
+   <p class="note full" data-direct-quote-note>Your message opens in WhatsApp or your email app; send it there to complete the request. Do not enter sensitive student information. <a href="/privacy/">Privacy information</a>.</p>
   </form>
  </div>
 </section>
