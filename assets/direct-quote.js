@@ -36,10 +36,10 @@
   status.setAttribute('aria-live', 'polite');
   anchor.before(trap, status, button);
 
-  function markSubmitted() {
+  function markSubmitted(isAgencyPartner) {
     try {
       if (localStorage.getItem('lm-consent') === 'yes' && typeof window.gtag === 'function') {
-        window.gtag('event', 'generate_lead', {method: 'website_form'});
+        window.gtag('event', 'generate_lead', isAgencyPartner ? {method: 'website_form', lead_type: 'agency_partner'} : {method: 'website_form'});
       }
     } catch (_) {}
   }
@@ -71,7 +71,7 @@
       if (response.status === 202 && result?.ok === true && result.code === 'accepted') {
         status.textContent = success;
         form.reset();
-        markSubmitted();
+        markSubmitted(data.type === 'Travel agency / tour operator');
       } else {
         status.textContent = response.status === 422 ? invalid : response.status === 429 ? limited : failed;
       }
